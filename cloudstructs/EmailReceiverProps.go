@@ -24,14 +24,17 @@ type EmailReceiverProps struct {
 	// Default: Duration.days(1)
 	//
 	Expiration awscdk.Duration `field:"optional" json:"expiration" yaml:"expiration"`
+	// A regular expression that the addresses of the From header must match.
+	//
+	// Messages that do not pass DMARC are rejected, so that the From domain
+	// cannot be spoofed.
+	// Default: - messages from any sender are accepted.
+	//
+	FromAllowlist *string `field:"optional" json:"fromAllowlist" yaml:"fromAllowlist"`
 	// A Lambda function to invoke after the message is saved to S3.
 	//
 	// The Lambda
 	// function will be invoked with a SESMessage as event.
 	Function awslambda.IFunction `field:"optional" json:"function" yaml:"function"`
-	// A regular expression to whitelist source email addresses.
-	// Default: - no whitelisting of source email addresses.
-	//
-	SourceWhitelist *string `field:"optional" json:"sourceWhitelist" yaml:"sourceWhitelist"`
 }
 
